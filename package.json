@@ -1,0 +1,31 @@
+{
+  "name": "launchpad-mk2-controller",
+  "version": "5.0.0",
+  "description": "Novation Launchpad MK2 Controller",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev":   "electron . --dev",
+    "build:win":   "electron-builder --win",
+    "build:mac":   "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "obs-websocket-js": "^5.0.2",
+    "open":             "^9.1.0"
+  },
+  "devDependencies": {
+    "electron":         "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.launchpad.controller",
+    "productName": "Launchpad MK2 Controller",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "win":   { "target": ["nsis", "portable"], "icon": "assets/icon.ico" },
+    "mac":   { "target": ["dmg"], "icon": "assets/icon.icns" },
+    "linux": { "target": ["AppImage"], "icon": "assets/icon.png" },
+    "nsis":  { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+  }
+}
