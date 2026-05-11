@@ -1,0 +1,40 @@
+@echo off
+setlocal EnableDelayedExpansion
+cd /d "%~dp0"
+
+echo Launchpad MK2 Controller
+echo ========================
+echo.
+
+echo [1/3] Checking Python...
+python --version >nul 2>&1
+if !errorlevel! neq 0 (
+    echo FAIL: Python not found.
+    echo Download from: https://www.python.org/downloads/
+    echo Make sure to check 'Add Python to PATH' during install.
+    pause
+    exit /b 1
+)
+for /f "tokens=*" %%v in ('python --version') do echo OK: %%v
+echo.
+
+echo [2/3] Installing dependencies...
+python -m pip install -r requirements.txt --quiet
+if !errorlevel! neq 0 (
+    echo FAIL: pip install failed. Check your internet connection.
+    pause
+    exit /b 1
+)
+echo OK: Dependencies ready.
+echo.
+
+echo [3/3] Starting app...
+echo.
+python app.py
+
+if !errorlevel! neq 0 (
+    echo.
+    echo App exited with error code !errorlevel!
+    pause
+)
+endlocal
