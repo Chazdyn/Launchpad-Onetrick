@@ -1,9 +1,9 @@
  (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
 diff --git a/launch.bat b/launch.bat
-index 734b9bdf0bac81d5386c8046c1e18a1017ec3c3e..5d6816d277c49ce7a692078fad57f34b62ac761e 100644
+index 734b9bdf0bac81d5386c8046c1e18a1017ec3c3e..eace9d926b5ca91f46e585729d396986e15256d6 100644
 --- a/launch.bat
 +++ b/launch.bat
-@@ -1,58 +1,59 @@
+@@ -1,58 +1,65 @@
 -@echo off
 -setlocal EnableDelayedExpansion
 -cd /d "%~dp0"
@@ -113,14 +113,20 @@ index 734b9bdf0bac81d5386c8046c1e18a1017ec3c3e..5d6816d277c49ce7a692078fad57f34b
 +)
 +
 +echo [4/4] Starting...
++set "LAUNCHPAD_EXITCODE=0"
 +echo.
 +"%~dp0node_modules\electron\dist\electron.exe" "%~dp0"
-+if !errorlevel! neq 0 (
-+    echo.
-+    echo App closed with error code !errorlevel!
-+    pause
++set "LAUNCHPAD_EXITCODE=!errorlevel!"
++echo.
++if !LAUNCHPAD_EXITCODE! neq 0 (
++    echo FAIL: App closed with error code !LAUNCHPAD_EXITCODE!
++) else (
++    echo App exited normally.
 +)
-+endlocal
++echo.
++echo Press any key to close this window...
++pause >nul
++endlocal & exit /b %LAUNCHPAD_EXITCODE%
  
 EOF
 )
